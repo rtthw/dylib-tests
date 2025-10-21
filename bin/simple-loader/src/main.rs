@@ -15,9 +15,15 @@ fn main() -> Result<(), String> {
             library.get::<extern "C" fn(&mut ffi::String)>(b"make_ascii_lowercase")
                 .map_err(|e| String::from(e.to_string()))?
         };
-        let mut value = "ABc4E".to_string().into();
+        let do_something_weird = unsafe {
+            library.get::<extern "C" fn(&ffi::String) -> ffi::String>(b"do_something_weird")
+                .map_err(|e| String::from(e.to_string()))?
+        };
+        let mut value = do_something_weird(&"ABc4E f G h".to_string().into());
+        println!("do_something_weird(\"ABc4E f G h\") = {}", value);
+        let value_before = value.to_string();
         make_ascii_lowercase(&mut value);
-        println!("make_ascii_lowercase(\"ABc4E\") = {}", value);
+        println!("make_ascii_lowercase(\"{}\") = {}", value_before, value);
     }
 
     Ok(())
