@@ -1,0 +1,6 @@
+[workspace]
+members = ["bin/*", "lib/*"]
+
+[workspace.dependencies]
+common = { path = "lib/common" }
+libloading = "0.8"
