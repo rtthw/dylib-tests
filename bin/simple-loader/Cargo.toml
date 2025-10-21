@@ -5,4 +5,4 @@ edition = "2024"
 
 [dependencies]
 ffi = { workspace = true, features = ["alloc"] }
-libloading.workspace = true
+libloading = "0.8"

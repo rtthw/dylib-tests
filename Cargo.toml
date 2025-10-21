@@ -2,5 +2,5 @@
 members = ["bin/*", "lib/*"]
 
 [workspace.dependencies]
-ffi = { path = "lib/ffi", default-features = false }
-libloading = "0.8"
+# ffi = { path = "lib/ffi", default-features = false }
+ffi = { path = "lib/ffi" }
