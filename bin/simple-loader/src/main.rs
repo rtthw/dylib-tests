@@ -1,15 +1,24 @@
 
-use common::*;
+use std::path::PathBuf;
 
-fn main() -> Result<()> {
-    let lib_path = target_dir_path().join("debug").join("libsimple.so");
-    let library = unsafe { libloading::Library::new(&lib_path)? };
+use ffi::*;
 
-    let get_data = unsafe {
-        library.get::<extern "C" fn() -> Data>(b"get_data")?
+fn main() -> Result<(), String> {
+    let lib_path = PathBuf::from(TARGET_DIR).join("debug").join("libsimple.so");
+    let library = unsafe {
+        libloading::Library::new(&lib_path)
+            .map_err(|e| String::from(e.to_string()))?
     };
 
-    println!("DATA: {:?}", get_data());
+    {
+        let make_ascii_lowercase = unsafe {
+            library.get::<extern "C" fn(&mut ffi::String)>(b"make_ascii_lowercase")
+                .map_err(|e| String::from(e.to_string()))?
+        };
+        let mut value = "ABc4E".to_string().into();
+        make_ascii_lowercase(&mut value);
+        println!("make_ascii_lowercase(\"ABc4E\") = {}", value);
+    }
 
     Ok(())
 }

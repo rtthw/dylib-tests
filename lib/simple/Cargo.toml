@@ -8,4 +8,4 @@ path = "src/simple.rs"
 crate-type = ["dylib"]
 
 [dependencies]
-common.workspace = true
+ffi.workspace = true

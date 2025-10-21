@@ -1,10 +1,7 @@
 
-use common::*;
+use ffi::*;
 
 #[unsafe(no_mangle)]
-pub extern "C" fn get_data() -> Data {
-    Data {
-        name: "simple",
-        text: "It's simple, really".to_string(),
-    }
+pub extern "C" fn make_ascii_lowercase(s: &mut String) {
+    s.make_ascii_lowercase();
 }
