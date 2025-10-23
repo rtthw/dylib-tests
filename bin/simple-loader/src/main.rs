@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use ffi::*;
 
 fn main() -> Result<(), String> {
+    println!("ffi::something() = {}", ffi::something());
     let lib_path = PathBuf::from(TARGET_DIR).join("debug").join("libsimple.so");
     let library = unsafe {
         libloading::Library::new(&lib_path)

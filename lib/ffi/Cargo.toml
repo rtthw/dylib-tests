@@ -3,6 +3,8 @@ name = "ffi"
 version = "0.1.0"
 edition = "2024"
 
+links = "thing"
+
 [lib]
 path = "src/ffi.rs"
 
